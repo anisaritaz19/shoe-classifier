@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Prediksi — ShoeAI CNN Classifier{% endblock %}
+
+{% block content %}
+
+<section class="page-header py-5">
+  <div class="container text-center">
+    <h1 class="page-title">Prediksi Gambar</h1>
+    <p class="page-subtitle">Upload foto alas kaki dan dapatkan prediksi kelas beserta confidence score</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+
+        <div class="upload-card">
+          <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+              <div class="drop-zone-inner" id="dropContent">
+                <div class="drop-icon"><i class="bi bi-cloud-upload-fill"></i></div>
+                <h4 class="drop-title">Drag &amp; Drop Gambar Di Sini</h4>
+                <p class="drop-sub">atau klik tombol di bawah untuk memilih file</p>
+                <p class="drop-format">Format: JPG, PNG, JPEG, WEBP, BMP &nbsp;|&nbsp; Maks 10 MB</p>
+              </div>
+
+              <!-- Preview -->
+              <div id="previewContainer" class="d-none">
+                <img id="previewImg" src="#" alt="Preview" class="preview-img" />
+                <div class="preview-info">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <span id="previewName" class="fw-medium"></span>
+                </div>
+              </div>
+            </div>
+
+            <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png,.webp,.bmp" class="d-none" />
+
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+              <button type="button" class="btn btn-outline-custom flex-fill" id="chooseBtn">
+                <i class="bi bi-folder2-open me-2"></i>Pilih File
+              </button>
+              <button type="submit" class="btn btn-primary-custom flex-fill" id="submitBtn" disabled>
+                <i class="bi bi-magic me-2"></i>Prediksi Sekarang
+              </button>
+            </div>
+
+            <!-- Loading spinner -->
+            <div id="loadingSection" class="text-center mt-4 d-none">
+              <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+              </div>
+              <p class="mt-3 text-muted">Memproses gambar dengan model CNN …</p>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Tips -->
+        <div class="tips-card mt-4">
+          <h5><i class="bi bi-lightbulb-fill me-2 text-warning"></i>Tips untuk Hasil Terbaik</h5>
+          <ul class="tips-list mt-2 mb-0">
+            <li>Gunakan foto dengan pencahayaan yang baik</li>
+            <li>Pastikan alas kaki terlihat jelas dan tidak terpotong</li>
+            <li>Latar belakang polos akan meningkatkan akurasi prediksi</li>
+            <li>Resolusi minimal 224 × 224 piksel direkomendasikan</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const dropZone    = document.getElementById('dropZone');
+const fileInput   = document.getElementById('fileInput');
+const chooseBtn   = document.getElementById('chooseBtn');
+const submitBtn   = document.getElementById('submitBtn');
+const dropContent = document.getElementById('dropContent');
+const previewCon  = document.getElementById('previewContainer');
+const previewImg  = document.getElementById('previewImg');
+const previewName = document.getElementById('previewName');
+const uploadForm  = document.getElementById('uploadForm');
+const loadingSec  = document.getElementById('loadingSection');
+
+chooseBtn.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('click', (e) => {
+  if (e.target === dropZone || e.target.closest('#dropContent')) fileInput.click();
+});
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files && fileInput.files[0]) showPreview(fileInput.files[0]);
+});
+
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', ()  => { dropZone.classList.remove('drag-over'); });
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    fileInput.files = dt.files;
+    showPreview(file);
+  }
+});
+
+function showPreview(file) {
+  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/bmp'];
+  if (!allowed.includes(file.type)) {
+    alert('Format file tidak didukung. Gunakan JPG, PNG, WEBP, atau BMP.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    previewImg.src = e.target.result;
+    previewName.textContent = file.name;
+    dropContent.classList.add('d-none');
+    previewCon.classList.remove('d-none');
+    submitBtn.disabled = false;
+  };
+  reader.readAsDataURL(file);
+}
+
+uploadForm.addEventListener('submit', () => {
+  submitBtn.disabled = true;
+  chooseBtn.disabled = true;
+  loadingSec.classList.remove('d-none');
+});
+</script>
+{% endblock %}

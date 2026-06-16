@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block title %}About — ShoeAI CNN Classifier{% endblock %}
+
+{% block content %}
+
+<section class="page-header py-5">
+  <div class="container text-center">
+    <h1 class="page-title">Tentang Proyek</h1>
+    <p class="page-subtitle">Implementasi CNN untuk Klasifikasi Shoe, Sandal, dan Boot Berbasis Web</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+
+    <!-- Project Overview -->
+    <div class="row g-5 align-items-center mb-5">
+      <div class="col-lg-6">
+        <h2 class="section-title mb-3">Deskripsi Proyek</h2>
+        <p>
+          Proyek ini mengimplementasikan <strong>Convolutional Neural Network (CNN)</strong> untuk mengklasifikasikan
+          gambar alas kaki ke dalam tiga kategori: <strong>Boot</strong>, <strong>Sandal</strong>, dan <strong>Shoe</strong>.
+        </p>
+        <p>
+          Model dilatih menggunakan dataset <em>Shoe vs Sandal vs Boot</em> yang terdiri dari lebih dari
+          <strong>15.000 gambar</strong> dari Kaggle. Antarmuka web dibangun dengan <strong>Flask</strong>
+          dan dapat di-deploy ke platform cloud seperti <strong>Railway</strong>.
+        </p>
+        <p>
+          Tujuan utama proyek ini adalah membuktikan bahwa arsitektur CNN sederhana sudah mampu memberikan
+          akurasi tinggi pada tugas klasifikasi gambar alas kaki dalam dunia nyata.
+        </p>
+      </div>
+      <div class="col-lg-6">
+        <div class="about-info-card">
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-database me-2"></i>Dataset</span>
+            <span class="info-value">Shoe vs Sandal vs Boot — 15K Images</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-collection me-2"></i>Jumlah Kelas</span>
+            <span class="info-value">3 (Boot, Sandal, Shoe)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-image me-2"></i>Input Size</span>
+            <span class="info-value">224 × 224 piksel</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-arrow-repeat me-2"></i>Training Epochs</span>
+            <span class="info-value">Maks 20 (dengan EarlyStopping)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-stack me-2"></i>Batch Size</span>
+            <span class="info-value">32</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-gear me-2"></i>Optimizer</span>
+            <span class="info-value">Adam</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <h2 class="section-title mb-4 text-center">Arsitektur CNN</h2>
+        <div class="arch-diagram">
+
+          <div class="arch-layer input-layer">
+            <div class="layer-badge">Input</div>
+            <div class="layer-label">224 × 224 × 3 (RGB)</div>
+          </div>
+          <div class="arch-arrow"><i class="bi bi-arrow-down"></i></div>
+
+          <div class="arch-block conv-block">
+            <div class="layer-title">Conv Block 1</div>
+            <div class="layer-detail">Conv2D(32, 3×3, ReLU) + BatchNorm + MaxPool(2×2)</div>
+          </div>
+          <div class="arch-arrow"><i class="bi bi-arrow-down"></i></div>
+
+          <div class="arch-block conv-block">
+            <div class="layer-title">Conv Block 2</div>
+            <div class="layer-detail">Conv2D(64, 3×3, ReLU) + BatchNorm + MaxPool(2×2)</div>
+          </div>
+          <div class="arch-arrow"><i class="bi bi-arrow-down"></i></div>
+
+          <div class="arch-block conv-block">
+            <div class="layer-title">Conv Block 3</div>
+            <div class="layer-detail">Conv2D(128, 3×3, ReLU) + BatchNorm + MaxPool(2×2)</div>
+          </div>
+          <div class="arch-arrow"><i class="bi bi-arrow-down"></i></div>
+
+          <div class="arch-block flatten-block">
+            <div class="layer-title">Flatten</div>
+            <div class="layer-detail">Mengubah feature map menjadi vektor 1D</div>
+          </div>
+          <div class="arch-arrow"><i class="bi bi-arrow-down"></i></div>
+
+          <div class="arch-block dense-block">
+            <div class="layer-title">Dense(128) + Dropout(0.5)</div>
+            <div class="layer-detail">Fully Connected + Regularisasi</div>
+          </div>
+          <div class="arch-arrow"><i class="bi bi-arrow-down"></i></div>
+
+          <div class="arch-layer output-layer">
+            <div class="layer-badge">Output</div>
+            <div class="layer-label">Dense(3, Softmax) — Boot | Sandal | Shoe</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="row mb-5">
+      <div class="col-12 text-center mb-4">
+        <h2 class="section-title">Teknologi yang Digunakan</h2>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-filetype-py"></i></div>
+          <div class="tech-name">Python 3.11</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-lightning-fill"></i></div>
+          <div class="tech-name">TensorFlow / Keras</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-server"></i></div>
+          <div class="tech-name">Flask</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-grid-1x2-fill"></i></div>
+          <div class="tech-name">Bootstrap 5</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-cloud-fill"></i></div>
+          <div class="tech-name">Railway</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-diagram-2-fill"></i></div>
+          <div class="tech-name">Gunicorn</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-bar-chart-fill"></i></div>
+          <div class="tech-name">Matplotlib</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-check2-circle"></i></div>
+          <div class="tech-name">Scikit-learn</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Training Callbacks -->
+    <div class="row mb-5">
+      <div class="col-12 text-center mb-4">
+        <h2 class="section-title">Strategi Training</h2>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="strategy-card">
+          <i class="bi bi-stop-circle-fill mb-2 d-block" style="font-size:2rem;color:var(--accent)"></i>
+          <h5>EarlyStopping</h5>
+          <p class="mb-0 text-muted">Menghentikan training jika val_loss tidak membaik setelah 5 epoch untuk mencegah overfitting.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="strategy-card">
+          <i class="bi bi-save-fill mb-2 d-block" style="font-size:2rem;color:var(--accent)"></i>
+          <h5>ModelCheckpoint</h5>
+          <p class="mb-0 text-muted">Menyimpan model terbaik berdasarkan val_accuracy secara otomatis selama training.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="strategy-card">
+          <i class="bi bi-graph-down-arrow mb-2 d-block" style="font-size:2rem;color:var(--accent)"></i>
+          <h5>ReduceLROnPlateau</h5>
+          <p class="mb-0 text-muted">Menurunkan learning rate secara dinamis jika val_loss stagnan selama 3 epoch.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Augmentation -->
+    <div class="row">
+      <div class="col-12 text-center mb-4">
+        <h2 class="section-title">Data Augmentation</h2>
+        <p class="section-subtitle">Teknik augmentasi yang digunakan untuk memperbanyak variasi data training</p>
+      </div>
+      <div class="col-12">
+        <div class="aug-grid">
+          <div class="aug-item"><i class="bi bi-arrow-clockwise"></i><span>Rotation ±20°</span></div>
+          <div class="aug-item"><i class="bi bi-arrows-move"></i><span>Width/Height Shift 20%</span></div>
+          <div class="aug-item"><i class="bi bi-arrows-angle-expand"></i><span>Zoom 20%</span></div>
+          <div class="aug-item"><i class="bi bi-symmetry-horizontal"></i><span>Horizontal Flip</span></div>
+          <div class="aug-item"><i class="bi bi-scissors"></i><span>Shear 15%</span></div>
+          <div class="aug-item"><i class="bi bi-brightness-high"></i><span>Brightness [0.8–1.2]</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

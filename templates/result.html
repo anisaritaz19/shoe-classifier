@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Hasil Prediksi — ShoeAI CNN Classifier{% endblock %}
+
+{% block content %}
+
+<section class="page-header py-4">
+  <div class="container text-center">
+    <h1 class="page-title">Hasil Prediksi</h1>
+    <p class="page-subtitle">Berikut adalah analisis gambar yang Anda upload</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center g-4">
+
+      <!-- Gambar Upload -->
+      <div class="col-lg-5">
+        <div class="result-image-card">
+          <div class="result-image-header">
+            <i class="bi bi-image me-2"></i>Gambar yang Diupload
+          </div>
+          <div class="result-image-body">
+            <img src="{{ image_url }}" alt="Uploaded shoe image" class="result-img" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Hasil Prediksi -->
+      <div class="col-lg-6">
+
+        <!-- Main Prediction -->
+        <div class="prediction-card mb-4">
+          <div class="prediction-header">
+            <i class="bi bi-cpu-fill me-2"></i>Hasil Analisis CNN
+          </div>
+          <div class="prediction-body">
+            <div class="prediction-class">
+              {% if class_name == 'Boot' %}
+                <span class="class-emoji">🥾</span>
+              {% elif class_name == 'Sandal' %}
+                <span class="class-emoji">🩴</span>
+              {% else %}
+                <span class="class-emoji">👟</span>
+              {% endif %}
+              <div>
+                <div class="class-label">Prediksi Kelas</div>
+                <div class="class-value">{{ class_name }}</div>
+              </div>
+            </div>
+
+            <div class="confidence-section mt-4">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="fw-medium">Confidence Score</span>
+                <span class="confidence-badge
+                  {% if confidence >= 80 %}badge-high
+                  {% elif confidence >= 50 %}badge-medium
+                  {% else %}badge-low{% endif %}">
+                  {{ confidence }}%
+                </span>
+              </div>
+              <div class="confidence-bar-bg">
+                <div class="confidence-bar-fill
+                  {% if confidence >= 80 %}fill-high
+                  {% elif confidence >= 50 %}fill-medium
+                  {% else %}fill-low{% endif %}"
+                  style="width: {{ confidence }}%"
+                  data-width="{{ confidence }}">
+                </div>
+              </div>
+              <div class="confidence-note mt-2">
+                {% if confidence >= 80 %}
+                  <i class="bi bi-check-circle-fill text-success me-1"></i>Prediksi dengan keyakinan tinggi
+                {% elif confidence >= 50 %}
+                  <i class="bi bi-exclamation-circle-fill text-warning me-1"></i>Prediksi dengan keyakinan sedang
+                {% else %}
+                  <i class="bi bi-question-circle-fill text-danger me-1"></i>Prediksi dengan keyakinan rendah — coba gambar yang lebih jelas
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Class Scores -->
+        <div class="scores-card mb-4">
+          <div class="scores-header">
+            <i class="bi bi-bar-chart-fill me-2"></i>Skor Semua Kelas
+          </div>
+          <div class="scores-body">
+            {% for cls, score in all_scores.items() %}
+            <div class="score-row {% if cls == class_name %}score-row-active{% endif %}">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="score-label">
+                  {% if cls == class_name %}<i class="bi bi-caret-right-fill me-1 text-accent"></i>{% endif %}
+                  {{ cls }}
+                </span>
+                <span class="score-value {% if cls == class_name %}score-value-active{% endif %}">{{ score }}%</span>
+              </div>
+              <div class="score-bar-bg">
+                <div class="score-bar-fill {% if cls == class_name %}score-bar-active{% endif %}"
+                     style="width: {{ score }}%" data-width="{{ score }}">
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('predict') }}" class="btn btn-primary-custom flex-fill">
+            <i class="bi bi-arrow-repeat me-2"></i>Prediksi Lagi
+          </a>
+          <a href="{{ url_for('home') }}" class="btn btn-outline-custom flex-fill">
+            <i class="bi bi-house me-2"></i>Beranda
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Animate progress bars on load
+document.addEventListener('DOMContentLoaded', () => {
+  const bars = document.querySelectorAll('[data-width]');
+  bars.forEach(bar => {
+    const target = parseFloat(bar.dataset.width);
+    bar.style.width = '0%';
+    setTimeout(() => {
+      bar.style.transition = 'width 1s cubic-bezier(0.4,0,0.2,1)';
+      bar.style.width = target + '%';
+    }, 150);
+  });
+});
+</script>
+{% endblock %}

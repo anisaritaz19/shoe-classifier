@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+env/
+.venv/
+
+# Uploads (user files, don't commit)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Model weights (large file — use Git LFS or upload separately)
+# model/shoe_classifier.keras
+
+# Kaggle
+.kaggle/
+kaggle.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+model/shoe_classifier.keras

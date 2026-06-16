@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Home — ShoeAI CNN Classifier{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ── -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center min-vh-80 py-5">
+      <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+        <span class="badge-pill mb-3">
+          <i class="bi bi-cpu me-1"></i>Powered by CNN &amp; TensorFlow
+        </span>
+        <h1 class="hero-title mb-4">
+          Klasifikasi<br/>
+          <span class="gradient-text">Alas Kaki</span><br/>
+          dengan AI
+        </h1>
+        <p class="hero-subtitle mb-4">
+          Upload foto alas kaki Anda dan biarkan model CNN kami mengidentifikasi
+          apakah itu <strong>Boot</strong>, <strong>Sandal</strong>, atau <strong>Sepatu</strong>
+          dalam hitungan detik.
+        </p>
+        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+          <a href="{{ url_for('predict') }}" class="btn btn-primary-custom btn-lg">
+            <i class="bi bi-camera-fill me-2"></i>Mulai Prediksi
+          </a>
+          <a href="{{ url_for('about') }}" class="btn btn-outline-custom btn-lg">
+            <i class="bi bi-info-circle me-2"></i>Pelajari Lebih
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-center">
+        <div class="hero-visual">
+          <div class="floating-card card-1">
+            <i class="bi bi-boot-fill"></i>
+            <span>Boot</span>
+          </div>
+          <div class="hero-circle">
+            <i class="bi bi-stars"></i>
+          </div>
+          <div class="floating-card card-2">
+            <i class="bi bi-egg-fill" style="transform: rotate(45deg)"></i>
+            <span>Sandal</span>
+          </div>
+          <div class="floating-card card-3">
+            <i class="bi bi-heart-fill"></i>
+            <span>Shoe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section class="stats-section py-5">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number">15K+</div>
+          <div class="stat-label">Gambar Training</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Kategori Kelas</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number">224px</div>
+          <div class="stat-label">Input Resolusi</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number">CNN</div>
+          <div class="stat-label">Arsitektur Model</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLASSES ── -->
+<section class="classes-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Kategori yang Dikenali</h2>
+      <p class="section-subtitle">Model CNN kami dapat mengklasifikasikan tiga jenis alas kaki berikut</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="class-card boot-card">
+          <div class="class-icon"><i class="bi bi-boot-fill"></i></div>
+          <h3>Boot</h3>
+          <p>Alas kaki yang menutupi pergelangan kaki hingga betis, cocok untuk cuaca dingin atau aktivitas outdoor.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="class-card sandal-card">
+          <div class="class-icon"><i class="bi bi-brightness-high-fill"></i></div>
+          <h3>Sandal</h3>
+          <p>Alas kaki terbuka yang ringan dan nyaman, ideal untuk cuaca panas dan aktivitas santai.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="class-card shoe-card">
+          <div class="class-icon"><i class="bi bi-award-fill"></i></div>
+          <h3>Shoe</h3>
+          <p>Sepatu tertutup yang serbaguna untuk berbagai kesempatan, dari formal hingga kasual sehari-hari.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Cara Kerja</h2>
+      <p class="section-subtitle">Tiga langkah sederhana untuk mendapatkan prediksi</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="bi bi-cloud-upload-fill"></i></div>
+          <h4>Upload Gambar</h4>
+          <p>Upload foto alas kaki dalam format JPG, PNG, atau WEBP berukuran maks 10 MB.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="bi bi-cpu-fill"></i></div>
+          <h4>Proses CNN</h4>
+          <p>Model CNN memproses gambar melalui beberapa lapisan konvolusi dan mengekstrak fitur.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <h4>Lihat Hasil</h4>
+          <p>Dapatkan prediksi kelas beserta confidence score untuk setiap kategori.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section py-5">
+  <div class="container text-center">
+    <div class="cta-box">
+      <h2 class="mb-3">Siap Mencoba?</h2>
+      <p class="mb-4">Upload gambar alas kaki Anda sekarang dan lihat hasilnya!</p>
+      <a href="{{ url_for('predict') }}" class="btn btn-primary-custom btn-lg">
+        <i class="bi bi-camera-fill me-2"></i>Prediksi Sekarang
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
